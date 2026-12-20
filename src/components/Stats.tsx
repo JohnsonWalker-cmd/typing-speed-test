@@ -4,6 +4,10 @@ import DownArrow from '../assets/images/icon-down-arrow.svg'
 
 const difficulties: Difficulty[] = ['easy', 'medium', 'hard']
 const modes: Mode[] = ['timed', 'passage']
+const modeLabels: Record<Mode, string> = {
+    timed: 'Timed (60s)',
+    passage: 'Passage',
+}
 
 interface StatsProps {
     wpm: number
@@ -101,7 +105,7 @@ export default function Stats({
                                             : 'border border-transparent text-neutral-400 hover:text-neutral-0'
                                         }`}
                                 >
-                                    {m === 'timed' ? 'Timed (60s)' : 'Passage'}
+                                    {modeLabels[m]}
                                 </button>
                             ))}
                         </div>
@@ -171,7 +175,7 @@ export default function Stats({
                             aria-label="Mode"
                             className="w-full flex items-center justify-between bg-transparent border border-neutral-800 text-neutral-0 text-sm font-semibold rounded-full px-4 py-2.5 cursor-pointer transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
                         >
-                            <span>{mode === 'timed' ? 'Timed (60s)' : 'Passage'}</span>
+                            <span>{modeLabels[mode]}</span>
                             <img
                                 src={DownArrow}
                                 alt=""
@@ -190,7 +194,7 @@ export default function Stats({
                                                 {m === mode && <span className="w-2 h-2 rounded-full bg-blue-400" />}
                                             </span>
                                             <span className={m === mode ? 'text-neutral-0 font-semibold' : 'text-neutral-400'}>
-                                                {m === 'timed' ? 'Timed (60s)' : 'Passage'}
+                                                {modeLabels[m]}
                                             </span>
                                         </button>
                                     </li>
